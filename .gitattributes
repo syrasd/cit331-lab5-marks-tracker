@@ -1,2 +1,5 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+Syeda Shafia Haider | 24l-0057
+
+.DS_Store
+Thumbs.db
+node_modules/
