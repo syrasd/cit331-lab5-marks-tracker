@@ -111,3 +111,8 @@ sortSelect.addEventListener("change", () => {
  
  
 render();
+
+
+const list = view.course === "all"
+  ? records
+  : records.filter(r => r.course === view.course);

@@ -19,3 +19,6 @@ Writing `read` as a short method keeps its logic focused on a single responsibil
 3. When is ?? better than || ?
 4. Which error name did JSON.parse produce for single-quoted text?
 5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
+
+## Sorting
+Without the copy [...records], sort() rearranges the real records array itself, so a change in the view (the sort order) also changed the data; sorting a copy keeps the original order safe.
