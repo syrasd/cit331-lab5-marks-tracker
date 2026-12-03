@@ -90,3 +90,36 @@ for (const [courseCode, list] of Object.entries(groups)) {
  
 const courses = [...new Set(sampleData.map(r => r.course))];
 show("Q4 unique courses", courses);
+
+
+// ---------- Challenges ----------
+// R1. Total marks obtained in all Lab records.
+// R2. Labels of Midterm records with 60% or more, highest percentage first,
+//     in the form "CIT331 Midterm 80%".
+// R3. Average percentage of all Quiz records, rounded.
+// R4. The id of the record with the lowest percentage.
+
+// R1: same pattern as P2 (filter, map, reduce)
+const labMarks = sampleData
+  .filter(r => r.type === "Lab")
+  .map(r => r.obtained)
+  .reduce((sum, n) => sum + n, 0);
+show("R1 lab marks", labMarks);
+
+// R2: filter, then sort (like Section O), then map to labels (like Section L)
+const midtermLabels = sampleData
+  .filter(r => r.type === "Midterm" && pct(r) >= 60)
+  .sort((a, b) => pct(b) - pct(a))
+  .map(r => `${r.course} ${r.type} ${pct(r)}%`);
+show("R2 midterm labels", midtermLabels);
+
+// R3: same pattern as P1 (filter, map(pct), reduce with all.length)
+const quizAverage = sampleData
+  .filter(r => r.type === "Quiz")
+  .map(pct)
+  .reduce((sum, p, index, all) => sum + p / all.length, 0);
+show("R3 quiz average", Math.round(quizAverage));
+
+// R4: sort a copy from lowest to highest (like Section O), take the first one
+const lowestFirst = [...sampleData].sort((a, b) => pct(a) - pct(b));
+show("R4 lowest id", lowestFirst[0].id);
