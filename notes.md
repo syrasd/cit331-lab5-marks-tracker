@@ -34,3 +34,17 @@ I Test form behaviour from 5.5
 
 ##
 Test backup tools done. 6.5
+
+## Storage and security
+
+## Storage and security
+
+1. Why did the hostile record not appear?
+The hostile record had a wrong course name, it was actually HTML code. When the page loaded, my loadRecords() function checked every saved record, and this one did not pass the course rule (course must be like CIT331). So the page simply removed it, and only the correct record was shown. That is why the bad record did not appear.
+
+2. Which two defences protected me?
+->Validating on load: before using the saved data, the page checks every record with isValidRecord. The wrong records are removed there only.
+->textContent: even if some bad text comes inside, textContent shows it as normal text only. It does not run it as code, that is why the page title did not become HACKED.
+
+3. Why is validating on the client alone never enough?
+Because the client side is in the hands of the user. Anyone can open DevTools, change the localStorage, or stop the JavaScript, so he can easily skip my checks. Client side validation is only to help the normal users. The server must check the data again, because the user cannot change the server.
