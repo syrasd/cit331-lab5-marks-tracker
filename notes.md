@@ -62,3 +62,7 @@ Because the client side is in the hands of the user. Anyone can open DevTools, c
 | 8 | withMarks gave [9,9], the original also changed | const copy = record is not a copy, it is the same object | return { ...record, obtained: marks }; |
 | 9 | parseOrEmpty("not json") crashed with an error | JSON.parse throws an error on bad text | Wrap in try/catch and return [] |
 | 10 | isCourseCode("CIT3315") gave true, expected false | The regex had no ^ and $, so it matched part of the text | /^[A-Z]{3}\d{3}$/ |
+
+
+##
+W3c shows "Document checking completed. No errors or warnings to show."
