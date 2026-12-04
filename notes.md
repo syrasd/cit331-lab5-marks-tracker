@@ -65,4 +65,4 @@ Because the client side is in the hands of the user. Anyone can open DevTools, c
 
 
 ##
-W3c shows "Document checking completed. No errors or warnings to show."
+W3c shows "Document checking completed. No errors or warnings to show.
