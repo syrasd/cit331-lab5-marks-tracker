@@ -22,3 +22,7 @@ Writing `read` as a short method keeps its logic focused on a single responsibil
 
 ## Sorting
 Without the copy [...records], sort() rearranges the real records array itself, so a change in the view (the sort order) also changed the data; sorting a copy keeps the original order safe.
+
+
+## 
+I type the lines from 5.3 test the validators and it is successfully tested.
